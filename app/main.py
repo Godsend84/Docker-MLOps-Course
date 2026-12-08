@@ -127,3 +127,5 @@ def digest_endpoint(req: SearchRequest) -> dict:
         "summary": summary,
         "sources": [a["title"] for a in articles],
     }
+# a minor code change
+# another minor code change

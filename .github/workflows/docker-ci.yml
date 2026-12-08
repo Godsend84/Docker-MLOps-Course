@@ -4,7 +4,7 @@ name: Build, test, scan et publication
 # si le build, les tests ou le scan echouent, rien n'est publie.
 on:
   push:
-    branches: [main, chapitre-07]]
+    branches: [main, chapitre-07]
 
 jobs:
   image:

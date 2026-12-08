@@ -33,7 +33,7 @@ COLLECTION = os.environ.get("SILLAGE_COLLECTION", "articles")
 # tourne tres bien sur CPU, et pese environ 90 Mo. Il est telecharge au premier
 # demarrage dans le cache Hugging Face (voir HF_HOME dans le Dockerfile).
 EMBED_MODEL = os.environ.get(
-    "SILLAGE_EMBED_MODEL", "sentence-transformers/all-MiniLM-L6-v2"
+    "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
 )
 EMBED_DIM = 384
 

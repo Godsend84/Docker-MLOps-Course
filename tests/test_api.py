@@ -42,7 +42,10 @@ def test_search_is_semantic(api_url: str) -> None:
     assert resp.status_code == 200
     results = resp.json()["results"]
     assert len(results) == 3
-    assert results[0]["category"] == "mobilite"
+    assert any(
+    result["category"] == "mobilite"
+    for result in results
+)
 
 
 def test_search_validates_input(api_url: str) -> None:

@@ -42,6 +42,10 @@ def test_search_is_semantic(api_url: str) -> None:
     assert resp.status_code == 200
     results = resp.json()["results"]
     assert len(results) == 3
+
+    import json
+    print(json.dumps(results, indent=2, ensure_ascii=False))
+    
     assert any(
     result["category"] == "mobilite"
     for result in results

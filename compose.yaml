@@ -1,0 +1,34 @@
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.18.2
+    volumes:
+      - qdrant-storage:/qdrant/storage
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c ':> /dev/tcp/127.0.0.1/6333' || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  api:
+    build: .
+    secrets:
+      - groq_api_key
+    ports:
+      - "${API_PORT}:8000"
+    environment:
+      QDRANT_URL: ${QDRANT_URL}
+      HF_HUB_DISABLE_XET: "1"
+    volumes:
+      - hf-cache:/home/appuser/.cache/huggingface
+    depends_on:
+      qdrant:
+        condition: service_healthy
+
+secrets:
+  groq_api_key:
+    file: ./groq_api_key.txt
+
+volumes:
+  qdrant-storage:
+  hf-cache:
